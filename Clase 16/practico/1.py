@@ -1,21 +1,13 @@
-import sys
-import os
-
-# Le agregamos a Python la carpeta exacta donde están ArrayStack y Empty
-sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "../stack_queue/stack_queue")))
-
 from ArrayStack import ArrayStack
 from ArrayQueue import ArrayQueue
-pila = ArrayStack()
+
 def evaluar(expr):
+    pila = ArrayStack()
+
     for elemento in expr:
-
-        if elemento.isnumeric():
-            pila.push(float(elemento))
-
         if elemento in '+-/*':
-            if len(pila)<2:
-                raise Exception('expresion invalida')
+            if len(pila) < 2:
+                raise Exception('Expresión inválida: faltan operandos')
 
             num2 = pila.pop()
             num1 = pila.pop()
@@ -27,11 +19,19 @@ def evaluar(expr):
             elif elemento == '*':
                 valor = num1 * num2
             elif elemento == '/':
+                if num2 == 0:
+                    raise Exception('Error: división por cero')
                 valor = num1 / num2
 
             pila.push(valor)
-    if pila != 1:
-        raise Exception('expresion invalida, quedaron elementos sin operar')
+        else:
+            try:
+                pila.push(float(elemento))
+            except ValueError:
+                raise Exception(f'Elemento inválido en la expresión: {elemento}')
+
+    if len(pila) != 1:
+        raise Exception('Expresión inválida: quedaron elementos sin operar')
 
     return pila.pop()
 
