@@ -1,0 +1,12 @@
+Con N = 11 y h(k) = k mod 11:
+h(13) = 13 mod 11 = 2
+h(24) = 24 mod 11 = 2
+h(35) = 35 mod 11 = 2
+h(46) = 46 mod 11 = 2
+h(57) = 57 mod 11 = 2
+h(68) = 68 mod 11 = 2
+
+Todas las claves colisionan en el bucket 2 y las otras 10 posiciones quedan vacías, porque la diferencia entre claves consecutivas es 11 (múltiplo de N). Al acumularse las n = 6 claves en una misma lista, el largo del bucket pasa a ser n y las operaciones de búsqueda pasan de O(1) a O(n), perdiendo la eficiencia de la tabla de hash.
+resolucion:
+- Cambiar el tamaño N de la tabla: elegir otro número primo que no divida a la diferencia entre las claves, por ejemplo N = 13. Con h(k) = k mod 13, las claves caen en los índices 0, 11, 9, 7, 5 y 3 respectivamente, quedando distribuidas sin colisiones.
+- Cambiar la función de compresión: si N = 11 no se puede modificar, aplicar una función afín del estilo h(k) = ((a * k + b) mod p) mod 11 (con p primo mayor que las claves y a mod p distinto de 0) para romper el patrón aritmético de los datos.

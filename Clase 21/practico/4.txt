@@ -1,0 +1,17 @@
+Tabla de hash cerrado con sondeo lineal (linear probing), N=17 y H(k) = k mod 17. Si la celda está ocupada, se busca circularmente hacia la derecha la primera libre.
+Inserciones paso a paso:
+
+100: H(100) = 15 -> libre, se inserta en 15.
+30: H(30) = 13 -> libre, se inserta en 13.
+45: H(45) = 11 -> libre, se inserta en 11.
+4: H(4) = 4 -> libre, se inserta en 4.
+6: H(6) = 6 -> libre, se inserta en 6.
+345: H(345) = 5 -> libre, se inserta en 5.
+46: H(46) = 12 -> libre, se inserta en 12.
+90: H(90) = 5 -> ocupado (345), prueba 6 ocupado (6), se inserta en 7.
+56: H(56) = 5 -> ocupado (345), prueba 6 (6), 7 (90), se inserta en 8.
+77: H(77) = 9 -> libre, se inserta en 9.
+100: H(100) = 15 -> ya está la clave 100, se actualiza su valor en 15.
+
+Índice	0	1	2	3	4	5	6	7	8	9	10	11	12	13	14	15	16
+Clave   -   -   -   -   4  345  6  90  56  77   -   45  46  30  -  100  -
